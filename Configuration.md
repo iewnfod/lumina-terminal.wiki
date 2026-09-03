@@ -64,6 +64,7 @@ The file has a single top-level key `"config"` and every setting is nested under
 |-----|------|---------|-------------|-------------|
 | `themeMode` | `"system" \| "terminal" \| "light" \| "dark"` | `"terminal"` | Settings → General → Appearance | How the app's light/dark *rendering* is decided (text, icons, glass, overlays). See below. |
 | `enableColorSpread` | boolean | `false` | Settings → General → Appearance | Color spread: when on, a fullscreen TUI's uniform background color "spreads" across the whole window chrome (sidebar, title bar, window background follow it); when off, the chrome keeps the terminal theme's background (edge sampling still runs in the background for the terminal's own seam-free interior fill — it just stops propagating outward). |
+| `windowOutline` | boolean | `true` | Settings → General → Appearance (Linux only) | Window outline: draw a 1px hairline around the window (color follows the terminal/TUI background) so the borderless window's edge stays visible on Linux desktop environments that add no compositor shadow. Never rendered on macOS/Windows — the flag has no effect there and the settings row is hidden. |
 | `edgeBackgroundCoverage` | number | `0.9` | **no UI** | Minimum share of the sampled outer edge cells one color must cover to be treated as the TUI background (remaining cells are edge-touching characters and are ignored). Valid range `(0, 1]`; `1` restores strict all-cells-uniform behavior. Invalid values fall back to the default. |
 
 **`themeMode` values** (the background *color* always follows the terminal / fullscreen TUI; this key only controls light/dark rendering of chrome):
@@ -361,6 +362,7 @@ A config.json touching most fields (omit keys you don't need):
 
         "themeMode": "system",
         "enableColorSpread": true,
+        "windowOutline": true,
         "edgeBackgroundCoverage": 0.95,
 
         "showTabBar": true,

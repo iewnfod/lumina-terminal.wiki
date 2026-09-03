@@ -64,6 +64,7 @@ config.json 顶层只有一个键 `"config"`，所有设置都嵌在它下面（
 |----|------|--------|---------|------|
 | `themeMode` | `"system" \| "terminal" \| "light" \| "dark"` | `"terminal"` | 设置 → General → 外观 | 应用亮/暗**渲染**的判定方式（文字、图标、玻璃材质、弹层），见下文说明。 |
 | `enableColorSpread` | boolean | `false` | 设置 → General → 外观 | 颜色扩散：开启后，全屏 TUI 的单一背景色会「铺满」整个窗口边框（侧边栏、标题栏、窗口背景跟随）；关闭则窗口 chrome 保持终端主题的背景色（取样仍在后台进行，用于终端内部的无缝填充，只是不再向外传播）。 |
+| `windowOutline` | boolean | `true` | 设置 → General → 外观（仅 Linux） | 窗口描线：在窗口四周绘制 1px 细线（颜色跟随终端/TUI 背景），让无边框窗口在不提供合成器阴影的 Linux 桌面上仍有可见边缘。macOS/Windows 从不渲染，此键无效，且设置页在那两个平台不显示该行。 |
 | `edgeBackgroundCoverage` | number | `0.9` | **无 UI** | 边缘取样时，一种颜色至少要占外圈取样格子的多少比例才算「TUI 背景」（其余格子视为贴边字符而忽略）。取值 `(0, 1]`；`1` 恢复严格的「全部格子同色」行为。非法值回落到默认。 |
 
 **`themeMode` 取值说明**（背景色始终跟随终端 / 全屏 TUI，此键只控制界面元素的亮暗渲染）：
@@ -361,6 +362,7 @@ UI：**设置 → 配置文件 → 选中一个 profile → 封装为应用**，
 
         "themeMode": "system",
         "enableColorSpread": true,
+        "windowOutline": true,
         "edgeBackgroundCoverage": 0.95,
 
         "showTabBar": true,
