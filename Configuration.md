@@ -79,6 +79,7 @@ The file has a single top-level key `"config"` and every setting is nested under
 |-----|------|---------|-------------|-------------|
 | `rememberWindowPosition` | boolean | `false` | Settings → General → Window | Restore the main window's last position on startup (main window only; tear-off windows are positioned by their spawner). Not supported on Wayland; the toggle is grayed out there. |
 | `rememberWindowSize` | boolean | `false` | Settings → General → Window | Restore the main window's last size on startup. |
+| `closeToTray` | boolean | `false` | Settings → General → Window | Keep Lumina running in the system tray after the main window is closed, so terminals (and the commands running in them) stay alive in the background. Main window only — tear-off windows close normally. Applies with or without open tabs. Clicking the tray icon (or its "Show" menu entry) brings the window back; "Quit" in the tray menu first shows the window and then runs the normal session-save flow (`ask` mode may prompt, `always` mode saves). Hiding to the tray never prompts — with `sessionSaveMode` `"always"` the session is saved silently on hide. On GNOME, tray icons require the AppIndicator extension. |
 | `rememberedWindowPosition` | `{x, y}` | — | **runtime-written** | Last main-window position (physical pixels). Written by the move listener while `rememberWindowPosition` is on; read once at startup. |
 | `rememberedWindowSize` | `{width, height}` | — | **runtime-written** | Last main-window size (physical pixels), same as above. |
 
@@ -371,6 +372,7 @@ A config.json touching most fields (omit keys you don't need):
 
         "rememberWindowPosition": true,
         "rememberWindowSize": true,
+        "closeToTray": false,
 
         "sessionSaveMode": "always",
         "sessionSaveScrollback": false,

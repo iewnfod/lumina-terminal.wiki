@@ -79,6 +79,7 @@ config.json 顶层只有一个键 `"config"`，所有设置都嵌在它下面（
 |----|------|--------|---------|------|
 | `rememberWindowPosition` | boolean | `false` | 设置 → General → 窗口 | 启动时恢复主窗口上次的屏幕位置（仅主窗口；撕脱出的新窗口由撕脱动作定位）。Wayland 下不支持，UI 中置灰。 |
 | `rememberWindowSize` | boolean | `false` | 设置 → General → 窗口 | 启动时恢复主窗口上次的大小。 |
+| `closeToTray` | boolean | `false` | 设置 → General → 窗口 | 关闭主窗口后 Lumina 继续驻留系统托盘，终端（及其中的命令）在后台保持运行。仅对主窗口生效——撕脱窗口照常关闭；无论是否有标签页打开均生效。点击托盘图标（或菜单中的「显示」）恢复窗口；托盘菜单「退出」会先显示窗口再走正常的会话保存流程（`ask` 模式可能弹窗询问，`always` 模式直接保存）。收缩进托盘时从不弹窗——`sessionSaveMode` 为 `always` 时会在隐藏时静默保存会话。GNOME 需要安装 AppIndicator 扩展才能显示托盘图标。 |
 | `rememberedWindowPosition` | `{x, y}` | — | **运行时写入** | 主窗口上次位置（物理像素）。`rememberWindowPosition` 开启时由移动监听写入，启动时读取一次。 |
 | `rememberedWindowSize` | `{width, height}` | — | **运行时写入** | 主窗口上次大小（物理像素），同上。 |
 
@@ -371,6 +372,7 @@ UI：**设置 → 配置文件 → 选中一个 profile → 封装为应用**，
 
         "rememberWindowPosition": true,
         "rememberWindowSize": true,
+        "closeToTray": false,
 
         "sessionSaveMode": "always",
         "sessionSaveScrollback": false,
