@@ -63,7 +63,6 @@ config.json 顶层只有一个键 `"config"`，所有设置都嵌在它下面（
 | 键 | 类型 | 默认值 | UI 位置 | 说明 |
 |----|------|--------|---------|------|
 | `themeMode` | `"system" \| "terminal" \| "light" \| "dark"` | `"terminal"` | 设置 → General → 外观 | 应用亮/暗**渲染**的判定方式（文字、图标、玻璃材质、弹层），见下文说明。 |
-| `enableColorSpread` | boolean | `false` | 设置 → General → 外观 | 颜色扩散：开启后，全屏 TUI 的单一背景色会「铺满」整个窗口边框（侧边栏、标题栏、窗口背景跟随）；关闭则窗口 chrome 保持终端主题的背景色（取样仍在后台进行，用于终端内部的无缝填充，只是不再向外传播）。 |
 | `windowOutline` | boolean | `true` | 设置 → General → 外观（仅 Linux） | 窗口描线：在窗口四周绘制 1px 细线（颜色跟随终端/TUI 背景），让无边框窗口在不提供合成器阴影的 Linux 桌面上仍有可见边缘。macOS/Windows 从不渲染，此键无效，且设置页在那两个平台不显示该行。 |
 | `edgeBackgroundCoverage` | number | `0.9` | **无 UI** | 边缘取样时，一种颜色至少要占外圈取样格子的多少比例才算「TUI 背景」（其余格子视为贴边字符而忽略）。取值 `(0, 1]`；`1` 恢复严格的「全部格子同色」行为。非法值回落到默认。 |
 
@@ -188,6 +187,7 @@ UI 里可以从 `~/.ssh/config` 导入主机（设置 → 配置文件 → 新�
 | `ligatures` | boolean | `false` | 设置 → 全局配置 / 配置文件 → 渲染设置 | 编程连字。后端读取 `fontFamily` 指定字体的 GSUB 表做精确连字（Fira Code 的 `www`、`//` 等）；找不到字体文件时回退到内置的约 50 条常见连字。需要配合连字字体（Fira Code、JetBrains Mono…）。 |
 | `fontStyle` | `"normal" \| "italic"` | `"normal"` | 设置 → 全局配置 / 配置文件 → 渲染设置 | 字体样式。 |
 | `themePath` | string | — | 设置 → 全局配置 / 配置文件 → 渲染设置 | 主题 JSON 文件路径，见[主题文件](#6-主题文件themepath--theme)。 |
+| `colorSpread` | boolean | `false` | 设置 → 全局配置 / 配置文件 → 渲染设置 | 颜色扩散：开启后，全屏 TUI 的单一背景色会「铺满」整个窗口边框（侧边栏、标题栏、窗口背景跟随）；关闭则窗口 chrome 保持终端主题的背景色（取样仍在后台进行，用于终端内部的无缝填充，只是不再向外传播）。跟随**当前激活标签页**的 profile。原来的顶层键 `enableColorSpread` 会在加载时自动迁移到这里。 |
 | `theme` | object | — | **无 UI** | 内联主题（partial ITheme），与主题文件同格式，优先级高于 `themePath`。 |
 
 ### xterm.js 透传选项
@@ -364,7 +364,6 @@ UI：**设置 → 配置文件 → 选中一个 profile → 封装为应用**，
         "language": "zh-cn",
 
         "themeMode": "system",
-        "enableColorSpread": true,
         "windowOutline": true,
         "edgeBackgroundCoverage": 0.95,
 
@@ -394,6 +393,7 @@ UI：**设置 → 配置文件 → 选中一个 profile → 封装为应用**，
             "fontSize": 14,
             "ligatures": true,
             "webgl": true,
+            "colorSpread": true,
             "scrollback": 10000,
             "cursorBlink": true,
             "cursorStyle": "bar",
