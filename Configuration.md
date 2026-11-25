@@ -150,7 +150,7 @@ Saved sessions live in a separate `session.json` (see [Related files](#11-relate
 | `keepAfterExit` | `"exit" \| "shell" \| "freeze"` | `"exit"` | What happens after `startupCommand` finishes — see below. Only meaningful when `startupCommand` is set. |
 | `ssh` | object | — | Connection parameters for remote profiles — see below. |
 | `launcher` | object | — | "Wrap as App" configuration, see [section 9](#9-wrap-as-app-profileslauncher). The object's presence enables the feature. |
-| (render options) | — | — | Any [render option](#5-render-options-terminalrenderoptions) (rows/cols/font/theme/padding/webgl/…) can be set per profile, overriding `globalProfile`. |
+| (render options) | — | — | Any [render option](#5-render-options-terminalrenderoptions) (rows/cols/font/theme/padding/webgl/…) can be set per profile, overriding `globalProfile`. In a profile's settings these are **additive**: the page lists only the options this profile overrides — add one with **Add Override**, and send one back to the global value with **Use Global Setting**. |
 
 **`keepAfterExit` values**:
 
@@ -175,17 +175,19 @@ The UI can import hosts from `~/.ssh/config` (Settings → Profiles → New Remo
 
 **Inheritance**: every key present on a profile overrides the same key on `globalProfile`; missing keys use the global value; keys set nowhere use the built-in default. The terminal color palette (`theme`) merges specially — see [Theme files](#6-theme-files-themepath--theme).
 
+**In the UI**: Settings → Global Profile shows every option (the full form). A profile's settings page shows only the options that profile overrides, each with its global value and a **Use Global Setting** action — see [Profiles](#4-profiles-profiles).
+
 ### Lumina-specific options
 
 | Key | Type | Default | UI location | Description |
 |-----|------|---------|-------------|-------------|
-| `rows` / `cols` | number | — | Settings → Global Profile / Profiles | Initial rows/columns. Only the main window's first tab uses them to size the OS window; afterwards everything resizes freely. |
-| `padding` | number or object | — | Settings → Global Profile / Profiles | Terminal inner padding (px). A number applies to all sides; the object form `{x, y, left, right, top, bottom}` sets sides individually (`x` = left/right, `y` = top/bottom; the finer keys win). Note: to keep the first/last cells clear of the rounded corners, actual padding has a floor (left ≥ 7, others ≥ 5); maximized windows add the system safe-area inset on top. The UI only edits the number form; use config.json for the object form. |
-| `webgl` | boolean | `false` | Render Settings | Use the WebGL renderer for GPU-accelerated drawing. |
-| `graphemeClusters` | boolean | `false` | Render Settings | Experimental: grapheme-cluster width rules, so complex emoji (ZWJ sequences, combining marks) measure correctly, at higher CPU cost. Supersedes the Unicode 11 width table when on. |
-| `ligatures` | boolean | `false` | Render Settings | Programming ligatures. The backend reads the font file named by `fontFamily` and parses its GSUB table for precise, font-specific ligatures (Fira Code's `www`, `//`, …); falls back to a built-in list of ~50 common ligatures when the font can't be found. Pair with a ligature font (Fira Code, JetBrains Mono, …). |
-| `fontStyle` | `"normal" \| "italic"` | `"normal"` | Render Settings | Font style. |
-| `themePath` | string | — | Render Settings | Path to a theme JSON file — see [Theme files](#6-theme-files-themepath--theme). |
+| `rows` / `cols` | number | — | Settings → Global Profile / Profiles → Render Settings | Initial rows/columns. Only the main window's first tab uses them to size the OS window; afterwards everything resizes freely. |
+| `padding` | number or object | — | Settings → Global Profile / Profiles → Render Settings | Terminal inner padding (px). A number applies to all sides; the object form `{x, y, left, right, top, bottom}` sets sides individually (`x` = left/right, `y` = top/bottom; the finer keys win). Note: to keep the first/last cells clear of the rounded corners, actual padding has a floor (left ≥ 7, others ≥ 5); maximized windows add the system safe-area inset on top. The UI only edits the number form; use config.json for the object form. |
+| `webgl` | boolean | `false` | Settings → Global Profile / Profiles → Render Settings | Use the WebGL renderer for GPU-accelerated drawing. |
+| `graphemeClusters` | boolean | `false` | Settings → Global Profile / Profiles → Render Settings | Experimental: grapheme-cluster width rules, so complex emoji (ZWJ sequences, combining marks) measure correctly, at higher CPU cost. Supersedes the Unicode 11 width table when on. |
+| `ligatures` | boolean | `false` | Settings → Global Profile / Profiles → Render Settings | Programming ligatures. The backend reads the font file named by `fontFamily` and parses its GSUB table for precise, font-specific ligatures (Fira Code's `www`, `//`, …); falls back to a built-in list of ~50 common ligatures when the font can't be found. Pair with a ligature font (Fira Code, JetBrains Mono, …). |
+| `fontStyle` | `"normal" \| "italic"` | `"normal"` | Settings → Global Profile / Profiles → Render Settings | Font style. |
+| `themePath` | string | — | Settings → Global Profile / Profiles → Render Settings | Path to a theme JSON file — see [Theme files](#6-theme-files-themepath--theme). |
 | `theme` | object | — | **no UI** | Inline theme (partial ITheme), same format as a theme file; takes precedence over `themePath`. |
 
 ### xterm.js passthrough options

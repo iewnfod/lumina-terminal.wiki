@@ -150,7 +150,7 @@ config.json 顶层只有一个键 `"config"`，所有设置都嵌在它下面（
 | `keepAfterExit` | `"exit" \| "shell" \| "freeze"` | `"exit"` | `startupCommand` 执行完之后怎么办，见下表。仅在设置了 `startupCommand` 时有意义。 |
 | `ssh` | object | — | remote 类型的连接参数，见下表。 |
 | `launcher` | object | — | 「封装为应用」配置，见[第 9 节](#9-封装为应用profileslauncher)。对象存在即启用该功能。 |
-| （渲染选项） | — | — | 所有[渲染选项](#5-渲染选项-terminalrenderoptions)（rows/cols/字体/主题/padding/webgl 等）都可以写在单个 profile 上，覆盖 `globalProfile`。 |
+| （渲染选项） | — | — | 所有[渲染选项](#5-渲染选项-terminalrenderoptions)（rows/cols/字体/主题/padding/webgl 等）都可以写在单个 profile 上，覆盖 `globalProfile`。在 profile 的设置页里这些选项是**按需添加**的：页面只列出该 profile 覆盖了的选项，用「添加覆盖」新增，用「使用全局配置」恢复为全局值。 |
 
 **`keepAfterExit` 取值说明**：
 
@@ -175,17 +175,19 @@ UI 里可以从 `~/.ssh/config` 导入主机（设置 → 配置文件 → 新�
 
 **继承规则**：profile 中出现的键逐个覆盖 `globalProfile` 的同名键，没出现的键用全局值；两者都没写则用内置默认。终端配色（`theme`）的合并较特殊，见[主题文件](#6-主题文件themepath--theme)。
 
+**界面**：设置 → 全局配置显示全部选项（完整表单）。profile 的设置页只列出该 profile 覆盖了的选项，每项都标出对应的全局值并提供「使用全局配置」操作，见[配置文件 Profile](#4-配置文件-profileprofiles)。
+
 ### Lumina 扩展选项
 
 | 键 | 类型 | 默认值 | UI 位置 | 说明 |
 |----|------|--------|---------|------|
-| `rows` / `cols` | number | — | 设置 → 全局配置 / 配置文件 | 初始行数/列数。仅主窗口的首个标签会用它决定 OS 窗口初始大小；之后由窗口/终端自由缩放。 |
-| `padding` | number 或 object | — | 设置 → 全局配置 / 配置文件 | 终端内边距（px）。数字 = 四边相同；对象形式 `{x, y, left, right, top, bottom}` 可分别指定（`x` 是左右、`y` 是上下，更细的键优先）。注意：为了不让首尾单元格被圆角裁掉，实际内边距有下限（左 ≥ 7，其余 ≥ 5）；窗口最大化时还会加上系统的安全边距。UI 只能编辑数字形式，对象形式需改 config.json。 |
-| `webgl` | boolean | `false` | 渲染设置 | 使用 WebGL 加速渲染。 |
-| `graphemeClusters` | boolean | `false` | 渲染设置 | 实验性：按字素簇测量宽度，复杂 emoji（ZWJ 序列、组合字符）不再错位，CPU 占用更高。开启后取代 Unicode 11 宽度表。 |
-| `ligatures` | boolean | `false` | 渲染设置 | 编程连字。后端读取 `fontFamily` 指定字体的 GSUB 表做精确连字（Fira Code 的 `www`、`//` 等）；找不到字体文件时回退到内置的约 50 条常见连字。需要配合连字字体（Fira Code、JetBrains Mono…）。 |
-| `fontStyle` | `"normal" \| "italic"` | `"normal"` | 渲染设置 | 字体样式。 |
-| `themePath` | string | — | 渲染设置 | 主题 JSON 文件路径，见[主题文件](#6-主题文件themepath--theme)。 |
+| `rows` / `cols` | number | — | 设置 → 全局配置 / 配置文件 → 渲染设置 | 初始行数/列数。仅主窗口的首个标签会用它决定 OS 窗口初始大小；之后由窗口/终端自由缩放。 |
+| `padding` | number 或 object | — | 设置 → 全局配置 / 配置文件 → 渲染设置 | 终端内边距（px）。数字 = 四边相同；对象形式 `{x, y, left, right, top, bottom}` 可分别指定（`x` 是左右、`y` 是上下，更细的键优先）。注意：为了不让首尾单元格被圆角裁掉，实际内边距有下限（左 ≥ 7，其余 ≥ 5）；窗口最大化时还会加上系统的安全边距。UI 只能编辑数字形式，对象形式需改 config.json。 |
+| `webgl` | boolean | `false` | 设置 → 全局配置 / 配置文件 → 渲染设置 | 使用 WebGL 加速渲染。 |
+| `graphemeClusters` | boolean | `false` | 设置 → 全局配置 / 配置文件 → 渲染设置 | 实验性：按字素簇测量宽度，复杂 emoji（ZWJ 序列、组合字符）不再错位，CPU 占用更高。开启后取代 Unicode 11 宽度表。 |
+| `ligatures` | boolean | `false` | 设置 → 全局配置 / 配置文件 → 渲染设置 | 编程连字。后端读取 `fontFamily` 指定字体的 GSUB 表做精确连字（Fira Code 的 `www`、`//` 等）；找不到字体文件时回退到内置的约 50 条常见连字。需要配合连字字体（Fira Code、JetBrains Mono…）。 |
+| `fontStyle` | `"normal" \| "italic"` | `"normal"` | 设置 → 全局配置 / 配置文件 → 渲染设置 | 字体样式。 |
+| `themePath` | string | — | 设置 → 全局配置 / 配置文件 → 渲染设置 | 主题 JSON 文件路径，见[主题文件](#6-主题文件themepath--theme)。 |
 | `theme` | object | — | **无 UI** | 内联主题（partial ITheme），与主题文件同格式，优先级高于 `themePath`。 |
 
 ### xterm.js 透传选项
